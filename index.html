@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Vietnam Talent Bridge — From potential to opportunity. An exclusive career accelerator for top talent in Vietnam and Asia.">
+  <title>Vietnam Talent Bridge</title>
+  <style>
+    /* -------------------------------------------------------------------------
+       Base: reset, typography, and layout tokens (easy to tweak)
+       ------------------------------------------------------------------------- */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      color: #1a1f26;
+      background: #f6f8fa;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: #0d4a6e;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    a:hover {
+      color: #08344d;
+    }
+
+    .page-wrap {
+      max-width: 68rem;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    section {
+      padding: 3.5rem 0;
+    }
+
+    section:nth-child(even) {
+      background: #fff;
+    }
+
+    h1, h2, h3 {
+      line-height: 1.25;
+      margin: 0 0 0.75rem;
+      font-weight: 700;
+      color: #0f1419;
+    }
+
+    h1 {
+      font-size: clamp(1.85rem, 4vw, 2.5rem);
+    }
+
+    h2 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-intro {
+      text-align: center;
+      max-width: 40rem;
+      margin: 0 auto 2rem;
+      color: #4a5568;
+    }
+
+    p {
+      margin: 0 0 1rem;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    ul {
+      margin: 0 0 1rem;
+      padding-left: 1.25rem;
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.35rem;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 6px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: #0d4a6e;
+      color: #fff;
+      border-color: #0d4a6e;
+    }
+
+    .btn-primary:hover {
+      background: #08344d;
+      border-color: #08344d;
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: #0d4a6e;
+      border-color: #0d4a6e;
+    }
+
+    .btn-secondary:hover {
+      background: #e8f0f5;
+      color: #08344d;
+    }
+
+    .note-small {
+      margin-top: 1rem;
+      font-size: 0.875rem;
+      color: #5c6573;
+    }
+
+    /* Card grids */
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 768px) {
+      .cards-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid #d8dee6;
+      border-radius: 8px;
+      padding: 1.35rem 1.25rem;
+      box-shadow: 0 1px 2px rgba(15, 20, 25, 0.06);
+    }
+
+    section:nth-child(even) .card {
+      background: #f6f8fa;
+    }
+
+    .card p {
+      margin: 0;
+      color: #374151;
+    }
+
+    .closing-line {
+      text-align: center;
+      margin-top: 2rem;
+      font-weight: 600;
+      color: #1a1f26;
+    }
+
+    /* Two-column reality section */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 2rem;
+      align-items: start;
+    }
+
+    @media (max-width: 768px) {
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .col-block {
+      background: #fff;
+      border: 1px solid #d8dee6;
+      border-radius: 8px;
+      padding: 1.5rem;
+    }
+
+    section:nth-child(odd) .col-block {
+      background: #fff;
+    }
+
+    .highlight-box {
+      margin-top: 2rem;
+      padding: 1.25rem 1.5rem;
+      background: #e8f0f5;
+      border-left: 4px solid #0d4a6e;
+      border-radius: 0 8px 8px 0;
+      font-weight: 600;
+      color: #0f1419;
+      text-align: center;
+    }
+
+    /* Benefits + logo row */
+    .benefits {
+      display: grid;
+      gap: 1rem;
+      margin: 2rem 0 2.5rem;
+    }
+
+    .benefit-item {
+      padding: 1rem 1.25rem;
+      background: #fff;
+      border: 1px solid #d8dee6;
+      border-radius: 8px;
+    }
+
+    .partner-title {
+      text-align: center;
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: #0f1419;
+      margin: 2rem 0 1rem;
+    }
+
+    .logo-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+      align-items: stretch;
+    }
+
+    .logo-placeholder {
+      min-width: 6.5rem;
+      flex: 1 1 auto;
+      max-width: 10rem;
+      padding: 0.85rem 0.65rem;
+      background: #e8ecf1;
+      border: 1px solid #c5cdd8;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-align: center;
+      color: #374151;
+      line-height: 1.3;
+    }
+
+    /* WHAT YOU GET — table */
+    .table-section h2 {
+      letter-spacing: 0.04em;
+    }
+
+    .table-wrap {
+      margin-top: 1.5rem;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .offerings-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border: 1px solid #b8c2ce;
+      font-size: 0.9375rem;
+    }
+
+    .offerings-table th,
+    .offerings-table td {
+      border: 1px solid #b8c2ce;
+      padding: 0.9rem 1rem;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .offerings-table thead th {
+      background: #0d4a6e;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .offerings-table tbody tr:nth-child(even) {
+      background: #f0f4f8;
+    }
+
+    @media (max-width: 640px) {
+      .table-wrap {
+        overflow-x: visible;
+      }
+
+      .offerings-table,
+      .offerings-table thead,
+      .offerings-table tbody,
+      .offerings-table th,
+      .offerings-table td,
+      .offerings-table tr {
+        display: block;
+        width: 100%;
+      }
+
+      .offerings-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      .offerings-table tr {
+        margin-bottom: 1rem;
+        border: 1px solid #b8c2ce;
+        border-radius: 8px;
+        overflow: hidden;
+      }
+
+      .offerings-table td {
+        border: none;
+        border-bottom: 1px solid #d8dee6;
+        padding: 0.75rem 1rem;
+      }
+
+      .offerings-table tr td:last-child {
+        border-bottom: none;
+      }
+
+      .offerings-table td::before {
+        content: attr(data-label);
+        display: block;
+        font-weight: 700;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        color: #0d4a6e;
+        margin-bottom: 0.35rem;
+      }
+    }
+
+    /* Form */
+    .cta-section {
+      background: #fff;
+    }
+
+    .form-wrap {
+      max-width: 32rem;
+      margin: 2rem auto 0;
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+      color: #1a1f26;
+    }
+
+    .form-group input[type="text"],
+    .form-group input[type="email"],
+    .form-group input[type="file"] {
+      width: 100%;
+      max-width: 100%;
+      padding: 0.65rem 0.75rem;
+      font-size: 1rem;
+      font-family: inherit;
+      border: 1px solid #b8c2ce;
+      border-radius: 6px;
+      background: #fff;
+    }
+
+    .checkbox-group {
+      border: 1px solid #d8dee6;
+      border-radius: 8px;
+      padding: 1rem;
+      background: #f6f8fa;
+    }
+
+    .checkbox-group legend {
+      font-weight: 600;
+      padding: 0 0.35rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .checkbox-item {
+      margin-bottom: 0.5rem;
+    }
+
+    .checkbox-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .checkbox-item label {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      font-weight: 400;
+      cursor: pointer;
+    }
+
+    .checkbox-item input {
+      margin-top: 0.35rem;
+      flex-shrink: 0;
+    }
+
+    .form-submit {
+      margin-top: 1.5rem;
+    }
+
+    .form-submit .btn {
+      width: 100%;
+      text-align: center;
+    }
+
+    /* Footer */
+    footer {
+      background: #0f1419;
+      color: #c5cdd8;
+      padding: 2rem 1.25rem;
+      text-align: center;
+      font-size: 0.9375rem;
+    }
+
+    footer strong {
+      display: block;
+      color: #fff;
+      font-size: 1.0625rem;
+      margin-bottom: 0.5rem;
+    }
+
+    footer p {
+      margin: 0.35rem 0;
+    }
+
+    footer a {
+      color: #9ecae8;
+    }
+
+    footer a:hover {
+      color: #cce4f5;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       SECTION 1 — HERO
+       ======================================================================== -->
+  <section id="hero" aria-labelledby="hero-heading">
+    <div class="page-wrap">
+      <h1 id="hero-heading">From Potential to Opportunity</h1>
+      <p style="font-size: 1.125rem; color: #374151; max-width: 36rem;">
+        You’ve invested years building your potential — it’s time to turn it into success.
+      </p>
+      <p style="color: #4a5568; max-width: 36rem;">
+        An exclusive career accelerator designed to help you land top opportunities across Vietnam and Asia.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#final-cta">Apply Now</a>
+        <a class="btn btn-secondary" href="#how-we-help">Learn More</a>
+      </div>
+      <p class="note-small">Limited spots per cohort</p>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SECTION 2 — WHO THIS IS FOR
+       ======================================================================== -->
+  <section id="who-for" aria-labelledby="who-heading">
+    <div class="page-wrap">
+      <h2 id="who-heading">Who This Is For</h2>
+      <div class="cards-3">
+        <div class="card">
+          <p>Vietnamese students graduating from overseas universities</p>
+        </div>
+        <div class="card">
+          <p>Top students &amp; graduates from leading universities in Vietnam</p>
+        </div>
+        <div class="card">
+          <p>Early professionals (0–3 years experience)</p>
+        </div>
+      </div>
+      <p class="closing-line">If you are looking for opportunities to shine and thrive, this is for you.</p>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SECTION 3 — THE REALITY AND THE GAP
+       ======================================================================== -->
+  <section id="reality-gap" aria-labelledby="reality-heading">
+    <div class="page-wrap">
+      <h2 id="reality-heading">The Reality and the Gap</h2>
+      <div class="two-col">
+        <div class="col-block">
+          <p><strong>You’ve done the hard work. But:</strong></p>
+          <ul>
+            <li>You haven’t grasped the full picture of hiring in Vietnam and Asia</li>
+            <li>You’ve applied to dozens of roles with little or no response</li>
+            <li>You’re unsure how to position your experience effectively</li>
+          </ul>
+          <p><strong>At the same time:</strong></p>
+          <ul>
+            <li>Job markets are more competitive than ever</li>
+            <li>Opportunities abroad are harder to access</li>
+            <li>Hiring in Vietnam &amp; Asia follows a different playbook</li>
+          </ul>
+        </div>
+        <div class="col-block">
+          <p><strong>Meanwhile:</strong></p>
+          <ul>
+            <li>Top employers are actively looking for talent like you</li>
+            <li>But they don’t know how to reach you</li>
+            <li>And you don’t know how to reach them</li>
+          </ul>
+        </div>
+      </div>
+      <p class="highlight-box">It’s not about your potential. It’s about strategy, positioning, and access.</p>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SECTION 4 — HOW WE HELP YOU SUCCEED
+       ======================================================================== -->
+  <section id="how-we-help" aria-labelledby="help-heading">
+    <div class="page-wrap">
+      <h2 id="help-heading">How We Help You Succeed</h2>
+      <div class="benefits">
+        <div class="benefit-item">Get seen by the right employers — not lost in the application pool</div>
+        <div class="benefit-item">Position yourself to win — not just look “qualified”</div>
+        <div class="benefit-item">Access real opportunities — beyond public job postings</div>
+      </div>
+      <p class="partner-title">Trusted by employer partners including</p>
+      <div class="logo-row" role="list">
+        <div class="logo-placeholder" role="listitem">Techcombank</div>
+        <div class="logo-placeholder" role="listitem">Savills</div>
+        <div class="logo-placeholder" role="listitem">PwC</div>
+        <div class="logo-placeholder" role="listitem">FireGroup Technology</div>
+        <div class="logo-placeholder" role="listitem">VNDIRECT</div>
+        <div class="logo-placeholder" role="listitem">Anduin Transactions</div>
+        <div class="logo-placeholder" role="listitem">Cho Tot</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SECTION 5 — WHAT YOU GET (TABLE)
+       ======================================================================== -->
+  <section id="what-you-get" class="table-section" aria-labelledby="offerings-heading">
+    <div class="page-wrap">
+      <h2 id="offerings-heading">WHAT YOU GET</h2>
+      <p class="section-intro" style="margin-bottom: 0;">
+        Start free. Pay for outcomes. Invest when you’re ready to win.
+      </p>
+      <div class="table-wrap">
+        <table class="offerings-table">
+          <thead>
+            <tr>
+              <th scope="col">Offering</th>
+              <th scope="col">What You Get</th>
+              <th scope="col">Investment</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Offering">Talent Pool Access</td>
+              <td data-label="What You Get">Resume submission + sharing to employer partners</td>
+              <td data-label="Investment">Free</td>
+            </tr>
+            <tr>
+              <td data-label="Offering">Career Events</td>
+              <td data-label="What You Get">Flagship events + resume optimization + employer exposure</td>
+              <td data-label="Investment">Fees applied</td>
+            </tr>
+            <tr>
+              <td data-label="Offering">Career Accelerator</td>
+              <td data-label="What You Get">End-to-end training (CV, networking, interviews) + market insights + referrals + insider opportunities + career events</td>
+              <td data-label="Investment">Fees applied</td>
+            </tr>
+            <tr>
+              <td data-label="Offering">1–1 Coaching</td>
+              <td data-label="What You Get">60-min personalized strategy session</td>
+              <td data-label="Investment">Fees applied</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SECTION 6 — WHY VIETNAM TALENT BRIDGE
+       ======================================================================== -->
+  <section id="why-vtb" aria-labelledby="why-heading">
+    <div class="page-wrap">
+      <h2 id="why-heading">Why Vietnam Talent Bridge</h2>
+      <div class="cards-3">
+        <div class="card">
+          <p>8+ years of experience training students to land roles at top global companies in US and Vietnam</p>
+        </div>
+        <div class="card">
+          <p>Access to a powerful mentor network</p>
+        </div>
+        <div class="card">
+          <p>Strong employer partnerships — your resume gets real attention</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SECTION 7 — FINAL CTA + FORM
+       ======================================================================== -->
+  <section id="final-cta" class="cta-section" aria-labelledby="cta-heading">
+    <div class="page-wrap">
+      <h2 id="cta-heading" style="text-align: center; max-width: 40rem; margin-left: auto; margin-right: auto;">
+        Your degree gave you potential. Vietnam Talent Bridge helps you turn it into results.
+      </h2>
+      <p class="section-intro" style="margin-bottom: 0;">
+        Fill out the form below to start your journey with us
+      </p>
+      <div class="form-wrap">
+        <!-- Form: wire to backend later; prevent default submit for stability -->
+        <iframe 
+  src="https://docs.google.com/forms/u/2/d/e/1FAIpQLSeJpWz-k-QFIR7tKqHQIyy8Q04uJTUZIyx6-T3Q1FAUBcJU-A/viewform?embedded=true"
+  width="100%" 
+  height="1100" 
+  frameborder="0">
+  Loading…
+</iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SECTION 8 — FOOTER
+       ======================================================================== -->
+  <footer>
+    <strong>Vietnam Talent Bridge</strong>
+    <p>Contact placeholder</p>
+    <p><a href="#">LinkedIn placeholder</a></p>
+  </footer>
+
+  <!-- Minimal JS: keep default form submit from navigating (no backend yet) -->
+  <script>
+    (function () {
+      var form = document.getElementById('talent-form');
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
